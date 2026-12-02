@@ -11,7 +11,7 @@ Zo kort voor kerst gaan we een kerstkaart programmeren, compleet met een kerstbo
 
 <!--more-->
 
-We maken de kerstkaart met P5.js. Volg de handleiding stap voor stap en speel bij elke stap met de verschillende opties!
+We maken de kerstkaart met P5.js 2.x. Volg de handleiding stap voor stap en speel bij elke stap met de verschillende opties!
 
 ---
 
@@ -27,7 +27,7 @@ We maken de kerstkaart met P5.js. Volg de handleiding stap voor stap en speel bi
     - Laten we beginnen door de achtergrond zwart te maken. Dat doe je door de functie `background()` een waarde van 0 te geven.
     - Voor wat we zo gaan doen is het belangrijk dat `background()` in `setup()` staat en niet in `draw()`. Selecteer die hele regel, knip en plak hem op een regel direct onder `createCanvas()`.
     - Maak je kerstkaart passend door de nummers in `createCanvas(400, 400)` te veranderen.
-    Je kunt ook de nummers vervangen door `windowWidth` en `windowHeight`, dan past het altijd, dus ook als je het venster later groter maakt.
+    Je kunt ook de nummers vervangen door `windowWidth` en `windowHeight`, dan krijgt je kaart bij het starten de grootte van het voorbeeldvenster. Maak je het venster later groter of kleiner? Klik dan opnieuw op de afspeelknop.
     - Je hele script ziet er dan zo uit:
       ```javascript
       function setup() {
@@ -159,7 +159,7 @@ Laten we kerstballen toevoegen als je klikt met de muis.
 
 3. **Goudkleurige rand? 🌟**
 
-    Als je de kerstballen een goudkleurige rand wil geven, vervang `noStroke()' dan door:
+    Als je de kerstballen een goudkleurige rand wil geven, vervang `noStroke()` dan door:
     ```javascript
     stroke(190,166,40);
     strokeWeight(3);
@@ -188,34 +188,35 @@ Een kerstkaart is niet compleet zonder een kerstwens!
     - Verander de coördinaten in `text()` om de tekst in het midden van je kerstkaart te zetten. Gebruik `height/2` als de y-positie om de tekst automatisch in het midden van het venster te zetten.
     - Pas `fill()` aan om de kleur van de tekst wat meer kerstig te maken.
 
-4. **Kies je eigen lettertype! ✍🏼 𝒦ℰℛ𝒮𝒯**
+4. **Gebruik een lettertype van Google Fonts! ✍🏼 𝒦ℰℛ𝒮𝒯**
 
-    - Je kunt een eigen lettertype gebruiken, maar daarvoor heb je wel een account nodig op [p5js.org](https://editor.p5js.org/signup). Klik rechtsbovenaan je script op 'sign up'. Als je daar nu geen zin in hebt, ga dan hieronder verder met de stap 'Laat het sneeuwen'.
-
-    - Zoek een leuk lettertype, bijvoorbeeld op [1001fonts.com](https://www.1001fonts.com/). 
-    - Als je er één gevonden hebt die je leuk lijkt, klik dan op 'download' en sla hem op op je computer.
-    - Waarschijnlijk komt het lettertype binnen als een zip-bestand en moet je het eerst uitpakken. Vraag één van de mentoren om hulp als dat niet lukt of als je niet weet hoe dat moet.
-
-5. **Voeg het lettertype toe aan je project**:
-   - Klik in je P5.js-editor op het pijltje `>` onder de afspeelknop, dus naast 'sketch.js'. Je ziet nu de bestanden van je animatie. 
-   - Klik op de **+** bovenaan het lijstje en kies voor 'upload file'. 
-   - Sleep je lettertype-bestand naar het venster dat nu opent (of klik op het venster om het bestand op te zoeken).
-   - Je ziet nu in het rijtje links het toegevoegde bestand. Klik er één keer op. Je kunt nu bovenaan de hele bestandsnaam selecteren en kopiëren (de naam eindigt op `.ttf` of `.otf`).
-
-6. **Laad en gebruik het lettertype in je code**:
-   - Ga terug naar je script door te klikken op 'sketch.js'.
-   - Nu gaan we eerst je letterype laden. Neem deze code over, helemaal bovenaan in je script en plak de naam van het lettertype in de functie `loadFont()`. Het zou er zo uit moeten zien:
+   - We halen ons lettertype rechtstreeks van [Google Fonts](https://fonts.google.com/). Je hoeft niets te downloaden of te uploaden en je hebt geen account nodig.
+   - Maak helemaal bovenaan je script een variabele voor het lettertype:
       ```javascript
-      let font = 'BerkshireSwash-Regular.ttf';
-      function preload() {
-        font = loadFont(font);
-      }
+      let myFont;
       ```
-    - Nu het lettertype geladen is kun je P5.js laten weten dat je dat lettertype wil gebruiken voor je kerstwens. Zet dit commando in `setup()`, boven de regel met `text()` van daarstraks:
+   - Verander de bestaande regel `function setup() {` in `async function setup() {`. Maak dus geen tweede `setup()`.
       ```javascript
-      textFont(font); 
+      async function setup() {
       ```
-7. **Bewonder het resultaat 📝 😍**
+   - Zet direct onder `createCanvas()` deze regels om het lettertype **Agrave Pro** te laden en te gebruiken:
+      ```javascript
+      myFont = await loadFont("https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&display=swap");
+      textFont(myFont);
+      ```
+   - `await` betekent: wacht tot het lettertype geladen is voordat je verdergaat. Daarvoor staat er `async` voor `function setup()`. Laat de code voor je boom en kerstwens eronder staan. Je hoeft geen `preload()` te maken.
+   - Klik op de afspeelknop. Zie je jouw kerstwens nu in het nieuwe lettertype? Als het niet lukt, controleer dan of je de hele link hebt overgenomen en of je internetverbinding werkt.
+
+5. **Probeer een ander lettertype**
+
+   - Vervang de link in `loadFont()` bijvoorbeeld door deze link voor **Berkshire Swash**:
+      ```text
+      https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap
+      ```
+   - Klik opnieuw op de afspeelknop en vergelijk de letters. Welk lettertype past het beste bij jouw kaart?
+   - Bekijk meer lettertypen op [Google Fonts](https://fonts.google.com/). Vraag een mentor om te helpen de CSS-link voor jouw favoriete lettertype te vinden. Gebruik de link die met `https://fonts.googleapis.com/css2?family=` begint.
+
+6. **Bewonder het resultaat 📝 😍**
 
 ---
 
@@ -306,13 +307,14 @@ Het helpt als je een beetje de ruimte hebt om te programmeren, dus klik op **∨
 6. **Laat maar komen die sneeuwstorm!** ☃️
     - Om je sneeuwvlokken allemaal te laten zien, moeten we ze in `draw()` steeds opnieuw verplaatsen en tekenen. Dat doen we door met een for-loop alle objecten in de lijst af te gaan en de methoden van elk object aan te roepen:
       ```javascript
-      for (var s in sneeuwvlokken) {
+      for (let s = sneeuwvlokken.length - 1; s >= 0; s--) {
 
         sneeuwvlokken[s].verplaats();
         sneeuwvlokken[s].teken();
 
       }
       ```
+    - De lus begint bij de laatste sneeuwvlok en telt terug naar 0. Dat is straks handig als we sneeuwvlokken uit de lijst gaan verwijderen.
     - Run je code maar eens!
     - Hé, maar nu zie je alleen maar strepen! Meer een soort natte sneeuw 😧 Dat kun je fiksen door bovenaan in `draw()` steeds opnieuw een nieuwe achtergrond te tekenen voordat je de sneeuwvlokken tekent:
       ```javascript
@@ -354,20 +356,21 @@ Het helpt als je een beetje de ruimte hebt om te programmeren, dus klik op **∨
 
     - De lijst waar al die objecten in wordt bijgehouden, de variabele `sneeuwvlokken`, wordt dus ook steeds langer.
 
-    - De oplossing voor dit probleem is een **if-statement**. Daarmee kun je P5.js een vraag laten stellen. In dit geval is die vraag: is een sneeuwvlok al verder naar beneden gevallen dan de hoogte van mijn scherm? Als het antwoord *ja* is dan halen we dat object uit de `sneeuwvlokken`-lijst.
+    - De oplossing voor dit probleem is een **if-statement**. Daarmee kun je P5.js een vraag laten stellen. In dit geval is die vraag: heeft de onderkant van een sneeuwvlok de onderkant van mijn kaart bereikt? Als het antwoord *ja* is dan halen we dat object uit de `sneeuwvlokken`-lijst.
 
     - We stoppen het if-statement in een nieuwe methode `sneeuwruimen()` in de class `Sneeuwvlok`:
       ```javascript
       sneeuwruimen() {
-        if (this.posY > windowHeight) {
+        if (this.posY >= height - this.grootte / 2) {
+          this.posY = height - this.grootte / 2;
           return true;
         }
       }
       ```
-    - `sneeuwruimen()` vertelt nu dus of het waar is dat dat sneeuwvlokje al gevallen is.
+    - `sneeuwruimen()` vertelt nu dus of het waar is dat dat sneeuwvlokje al gevallen is. Met `height - this.grootte / 2` zetten we het rondje precies op de grond. Zo blijft het straks zichtbaar als we de sneeuw laten liggen.
     - Nu kunnen we in de for-loop in `draw()` deze nieuwe methode aanroepen, direct na de regel met `teken()`. Dat ziet er dan zo uit:
       ```javascript
-        for (var s in sneeuwvlokken) {
+        for (let s = sneeuwvlokken.length - 1; s >= 0; s--) {
           sneeuwvlokken[s].verplaats();
           sneeuwvlokken[s].teken();
 
@@ -378,6 +381,7 @@ Het helpt als je een beetje de ruimte hebt om te programmeren, dus klik op **∨
           }
         }
       ```
+    - Doordat we achteruit door de lijst gaan, slaan we bij het verwijderen geen sneeuwvlokken over.
     - Werkt de animatie nu soepeler?
 
 
@@ -415,9 +419,9 @@ Het helpt als je een beetje de ruimte hebt om te programmeren, dus klik op **∨
         image(kerstwens, 0, 0); // deze staat er dus al
         image(paksneeuw, 0, 0); // deze komt er nu bij
       ```
-    - In de functie `sneeuwruimen()` vragen we al of de sneeuwvlok al voorbij de hoogte van het scherm is. Daar voegen we nu aan toe of de sneeuwvlok de boom of de tekst raakt. 
+    - In de functie `sneeuwruimen()` vragen we al of de sneeuwvlok de onderkant van de kaart heeft bereikt. Daar voegen we nu aan toe of de sneeuwvlok de boom of de tekst raakt.
     - Dat doen we op een heel slimme manier: we vragen met de functie `get()` aan P5.js wat de kleur is áchter de sneeuwvlok. Als dat géén zwart is, dan zal de sneeuwvlok wel iets geraakt hebben!
-    - Voeg de volgende code toe ná het if-statement in `sneeuwruimen()` waarin we vragen : 
+    - Voeg de volgende code toe ná het if-statement in `sneeuwruimen()`, maar nog binnen de methode:
       ```javascript
       let c = kerstwens.get(this.posX, this.posY);
       if (brightness(c) != 0) {
@@ -433,7 +437,7 @@ Het helpt als je een beetje de ruimte hebt om te programmeren, dus klik op **∨
     - Dat doen we één regel boven de regel met `splice()`, want als we het object eenmaal verwijderd hebben dan weten we niet meer waar die vlok getekend moet worden.
     - Die hele for-loop ziet er dus nu zo uit:
       ```javascript
-      for (var s in sneeuwvlokken) {
+      for (let s = sneeuwvlokken.length - 1; s >= 0; s--) {
         sneeuwvlokken[s].verplaats();
         sneeuwvlokken[s].teken();
 
@@ -451,7 +455,7 @@ Het helpt als je een beetje de ruimte hebt om te programmeren, dus klik op **∨
         }
       }
       ```
-    - Probeer het maar! Als het goed is blijft de sneeuw nu liggen, omdat we de gevallen sneeuwvlokken steeds toevoegen aan het plaatje, en dat plaatje laten we 
+    - Probeer het maar! Als het goed is blijft de sneeuw nu liggen, omdat we de gevallen sneeuwvlokken steeds toevoegen aan het plaatje, en dat plaatje laten we elke keer opnieuw zien. Wacht even: zie je sneeuw op de boom, op de letters en onderaan de kaart?
 
 ---
 
@@ -483,7 +487,7 @@ Wil je een vrolijk belgeluid horen als een sneeuwvlok op de grond valt? Hier is 
    - Sla het geluidsbestand op op je computer (bijvoorbeeld als `bel.wav`).
 
 2. **Voeg het geluid toe aan je project**:
-   - Klik in je P5.js-editor op het pijltje onder de afspeelknop, dus naast 'sketch.js'. Je ziet nu de bestanden van je animatie. Klik op de **+** bovenaan het lijstje en kies voor 'upload file'. Sleep je geluidsbestand naar het venster dat nu opent (of klik erop om een venster te openen waarmee je je bestand kunt zoeken).  
+   - Klik in je P5.js-editor op het pijltje onder de afspeelknop, dus naast 'sketch.js'. Je ziet nu de bestanden van je animatie. Klik op het pijltje naast **Sketch Files** bovenaan het lijstje en kies **Upload file**. Sleep je geluidsbestand naar het venster dat nu opent (of klik erop om een venster te openen waarmee je je bestand kunt zoeken).
 
 3. **Laad en speel het geluid in je code**:
    - Maak een variabele klaar om je geluid in op te slaan, helemaal bovenaan je script:
@@ -491,11 +495,15 @@ Wil je een vrolijk belgeluid horen als een sneeuwvlok op de grond valt? Hier is 
      let geluid;
      ```
 
-    - In de preload-functie zet je het geluid alvast klaar zodat het later afgespeeld kan worden. (`preload()` heb je waarschijnlijk al gedaan voor het lettertypes.)
+   - Klik op het tandwiel rechtsboven (**Settings**) en kies **Library Management**. Controleer dat de versie van P5.js met `2.` begint en zet **p5.sound.js Add-on Library** op **On**. De **1.x Compatibility**-opties mogen uit blijven. Sluit daarna Settings.
+   - Verander je bestaande `function setup() {` in `async function setup() {`, als je dat bij het lettertype nog niet gedaan hebt. Zet direct onder `createCanvas()` deze regel, met de naam van jouw geluidsbestand:
       ```javascript
-      function preload() {
-        geluid = loadSound('bel.wav');
-      }
+      geluid = await loadSound('bel.wav');
+      ```
+   - Gebruik dezelfde `setup()` voor je lettertype, geluid en kerstkaart. Maak geen tweede `setup()` of `preload()`.
+   - Je browser mag pas geluid maken nadat je zelf geklikt hebt. Voeg daarom bovenaan je bestaande `mousePressed()` deze regel toe en laat de code voor de kerstballen eronder staan:
+      ```javascript
+      userStartAudio();
       ```
 
    - Speel het geluid af als een sneeuwvlok ergens op valt door `geluid.play()` toe te voegen aan het if-statement in `draw()` dat checkt of een sneeuwvlok is gevallen: 
@@ -504,7 +512,7 @@ Wil je een vrolijk belgeluid horen als een sneeuwvlok op de grond valt? Hier is 
      ```
 
 4. **Test je animatie**:
-   - Run je code en luister naar het belletje elke keer dat een sneeuwvlok onderaan neervalt. 🎵
+   - Run je code, wacht tot de kaart te zien is en klik op de kaart. Luister naar het belletje wanneer een sneeuwvlok op de boom, de letters of de onderkant valt. 🎵
 
 5. **Iets minder vaak graag 🙄**
     - Ok dat zijn wel heel veel belletjes. Als je het belletje minder vaak wil horen, gebruik dan een if-statement met de `random()`-functie om bijvoorbeeld een kans van 1 op 200 te hebben dat het geluid te horen is:
@@ -518,8 +526,12 @@ Wil je een vrolijk belgeluid horen als een sneeuwvlok op de grond valt? Hier is 
 ## Optionele stap 9: Laat het aantal objecten zien
   - Als je het leuk vindt om te weten hoeveel sneeuwvlokken er steeds in beeld zijn, kun je als tekst laten zien hoeveel objecten er in de lijst met sneeuwvlokken staan. Zet deze code onderaan in `draw()`: 
     ```javascript
-    textFont('Arial', 13);
-    text(sneeuwvlokken.length + " sneeuwvlokken ", width - 5, 5);
+    textFont('Arial');
+    textSize(13);
+    textAlign(RIGHT, TOP);
+    noStroke();
+    fill(255);
+    text(sneeuwvlokken.length + " sneeuwvlokken", width - 5, 5);
     ```
   - Met een extra variabele kun je ook nog laten zien hoeveel sneeuwvlokken er in totaal zijn gevallen.
 
@@ -532,7 +544,7 @@ Wil je een vrolijk belgeluid horen als een sneeuwvlok op de grond valt? Hier is 
 - Als je nog meer mooie dingen wil maken met P5.js dan kan dat natuurlijk! Zie onze andere [instructie voor P5.js](https://coderdojo-nijmegen.nl/instructies/p5.js-art/).
 
 ## Voorbeeld ##
-Als je een voorbeeld wil zien dan kun je [mijn kerstkaart bekijken](https://editor.p5js.org/Jaap7M/sketches/vjVI0_XpC).
+Als je een voorbeeld wil zien dan kun je [mijn kerstkaart bekijken](https://editor.p5js.org/Jaap7M/sketches/vjVI0_XpC). Dit oudere voorbeeld gebruikt P5.js 1.x en `preload()`. Volg voor je eigen kaart met P5.js 2.x de laadstappen hierboven met `async` en `await`.
 
 ## Licentie
 Deze instructies worden, net als alle andere instructies van CoderDojo Nijmegen, aangeboden onder een [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Licentie](http://creativecommons.org/licenses/by-nc-sa/4.0/).
